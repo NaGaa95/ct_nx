@@ -18,7 +18,7 @@ endif
 TARGET		:=	ct_nx
 APP_TITLE	:=	CHRONO TRIGGER
 APP_AUTHOR	:=	naga, ppkantorski
-APP_VERSION	:=	1.1.2
+APP_VERSION	:=	1.1.3
 BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data
