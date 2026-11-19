@@ -109,10 +109,18 @@ static char *trim(char *s) {
 
 static void set_defaults(void) {
   memset(&config, 0, sizeof(Config));
+#ifdef __SWITCH2__
+  // auto: 1920x1080 handheld, the TV's resolution docked (up to 3840x2160)
+  config.screen_width_handheld = -1;
+  config.screen_height_handheld = -1;
+  config.screen_width_docked = -1;
+  config.screen_height_docked = -1;
+#else
   config.screen_width_handheld = 1280;
   config.screen_height_handheld = 720;
   config.screen_width_docked = 1920;
   config.screen_height_docked = 1080;
+#endif
   strlcpy(config.language, LANG_DEFAULT, sizeof(config.language));
   config.gl_threaded = 0;   // off by default -- enable per-device if you want the extra headroom
   config.gl_no_error = 1;   // skip mesa's GL call validation by default

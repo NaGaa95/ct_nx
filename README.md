@@ -59,6 +59,10 @@ If you're upgrading an existing install, just overwrite `ct_nx.nro` (and
 `libchrono.so`/`libc++_shared.so`/`assets/` if they changed) — your settings and
 save data are migrated automatically on first launch, see **Notes** below.
 
+**Nintendo Switch 2:** use `ct_nx2.zip` (with `ct_nx2.nro`) instead of `ct_nx.zip`, and
+start it from kaiHEN's Homebrew Menu (hold R while launching a game). It runs at 1080p
+in handheld mode and at the TV's resolution, up to 2160p, when docked.
+
 ---
 
 ### Notes
@@ -96,6 +100,8 @@ It's grouped into sections; here's what each key does and its default.
   render **above** native for supersampling (e.g. 2560x1440 docked) — keep a
   16:9 ratio to avoid stretching. Applied live: changing dock state mid-session
   resizes the render target with no restart needed.
+  - On Switch 2 all four default to `-1`: 1920x1080 handheld and the TV's
+  resolution, up to 3840x2160, docked.
 
 **Language**
 * `language` *(default `default`)* — selects the in-game text/assets. One of
@@ -247,6 +253,10 @@ You're going to need devkitA64 and the following devkitPro packages:
 * `switch-harfbuzz`
 * `switch-ffmpeg` (+ its codec deps `switch-dav1d`, `switch-libopus`,
   `switch-libvorbisidec`, `switch-libwebp`, `switch-libogg`)
+
+For the Switch 2 (`ct_nx2.nro`), build with `make SWITCH2=1`. It needs the ounce-devkit's libounce
+and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.2.7-switch2-horizon-sdk`) in
+`portlibs/switch2` or given with `SWITCH2_MESA=<path>`.
 
 ---
 

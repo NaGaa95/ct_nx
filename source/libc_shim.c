@@ -32,6 +32,7 @@
 #include "util.h"
 #include "so_util.h"
 #include "libc_shim.h"
+#include "nx2_platform.h"
 
 // ---------------------------------------------------------------------------
 // fortify (_chk) wrappers: ignore the object-size argument
@@ -182,7 +183,11 @@ long sysconf_fake(int name) {
       return 0x1000;
     case BIONIC_SC_NPROCESSORS_CONF:
     case BIONIC_SC_NPROCESSORS_ONLN:
+#ifdef __SWITCH2__
+      return nx2CoreCount(); // games may size thread pools off this
+#else
       return 3; // games may size thread pools off this; Switch app cores = 3
+#endif
     case BIONIC_SC_PHYS_PAGES:
       return (3ll * 1024 * 1024 * 1024) / 0x1000;
     default:

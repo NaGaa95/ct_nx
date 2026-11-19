@@ -36,6 +36,7 @@
 #include "cache_progress.h"
 #include "patches.h"
 #include "palette_cache.h"
+#include "nx2_platform.h"
 
 static void *heap_so_base = NULL;
 static size_t heap_so_limit = 0;
@@ -87,10 +88,15 @@ void __libnx_initheap(void) {
 }
 
 static void check_syscalls(void) {
+#ifdef __SWITCH2__
+  if (!nx2CanMapCode())
+    fatal_error("Code mapping is unavailable.\nStart kaiHEN's Homebrew Menu by holding R while launching a game.");
+#else
   if (!envIsSyscallHinted(0x77)) fatal_error("svcMapProcessCodeMemory is unavailable.");
   if (!envIsSyscallHinted(0x78)) fatal_error("svcUnmapProcessCodeMemory is unavailable.");
   if (!envIsSyscallHinted(0x73)) fatal_error("svcSetProcessMemoryPermission is unavailable.");
   if (envGetOwnProcessHandle() == INVALID_HANDLE) fatal_error("Own process handle is unavailable.");
+#endif
 }
 
 static void check_data(void) {
@@ -118,7 +124,12 @@ static void set_screen_size(AppletOperationMode mode) {
   // guesses -- falls back to the panel's native size, which guarantees a
   // true 1:1 buffer with zero compositor rescale.
   s32 panel_w = 0, panel_h = 0;
+#ifdef __SWITCH2__
+  // 1920x1080 handheld, the TV's resolution docked
+  nx2ModeSize(&panel_w, &panel_h);
+#else
   appletGetDefaultDisplayResolution(&panel_w, &panel_h);
+#endif
   if (panel_w <= 0 || panel_h <= 0) {
     // Query failed (shouldn't happen, but don't leave screen_width/height
     // at 0) -- fall back to the old hardcoded per-mode guesses.
@@ -1029,7 +1040,13 @@ int main(void) {
     // no extra IPC round trip.
     {
       const AppletOperationMode new_mode = appletGetOperationMode();
+#ifdef __SWITCH2__
+      // the TV's resolution too, which AM can report after the mode change
+      const int tv_changed = nx2DisplayChanged();
+      if (new_mode != cur_mode || tv_changed) {
+#else
       if (new_mode != cur_mode) {
+#endif
         cur_mode = new_mode;
         set_screen_size(cur_mode);
         if (egl_resize() && e_nativeOnSurfaceChanged)
