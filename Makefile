@@ -72,13 +72,13 @@ LIBS	:= -lSDL2 -lGLESv2 -lEGL -lglapi -ldrm_nouveau \
 			-lpng -lbz2 -lz -lnx -lm
 
 ifeq ($(SWITCH2),1)
-# Switch 2: Mesa's Switch 2 SDK (mesa-26.2.7-switch2-horizon-sdk, installed in
+# Switch 2: Mesa's Switch 2 SDK (mesa-26.3.1-switch2-horizon-sdk, installed in
 # portlibs/switch2 or given as SWITCH2_MESA), whose libEGL also holds the GL and
 # GLES entry points, and kaiHEN's code mapping (libkaihen)
 SWITCH2_MESA	?=	$(PORTLIBS_SWITCH2)
 ifneq ($(MAKECMDGOALS),clean)
 ifeq ($(wildcard $(SWITCH2_MESA)/lib/libmesa_egl.a),)
-$(error "No Switch 2 Mesa SDK in $(SWITCH2_MESA): install mesa-26.2.7-switch2-horizon-sdk there or set SWITCH2_MESA")
+$(error "No Switch 2 Mesa SDK in $(SWITCH2_MESA): install mesa-26.3.1-switch2-horizon-sdk there or set SWITCH2_MESA")
 endif
 endif
 CPPFLAGS	:=	-I$(SWITCH2_MESA)/include $(CPPFLAGS)
